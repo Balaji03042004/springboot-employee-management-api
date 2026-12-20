@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.javacodingjourney.springboot_learning.dto.EmployeeDTO;
 import com.javacodingjourney.springboot_learning.model.Employee;
 import com.javacodingjourney.springboot_learning.service.EmployeeService;
+
 
 import jakarta.validation.Valid;
 
@@ -55,24 +57,31 @@ public class HelloController {
 //		 return employee;
 //	 }
 
-	public Employee createEmployee(@Valid @RequestBody Employee employee) {
-		return employeeService.createEmployee(employee);
+//	public Employee createEmployee(@Valid @RequestBody Employee employee) {
+//		return employeeService.createEmployee(employee);
+//	}
+//	
+
+	public EmployeeDTO createEmployee(@Valid @RequestBody EmployeeDTO employee) {
+	    return employeeService.createEmployee(employee);
 	}
-	
 	
 	@GetMapping("/employees/paginated")
-	public Page<Employee> getEmployees(@RequestParam(defaultValue="0") int page,
-			@RequestParam(defaultValue="5") int size)
-	{
-		return employeeService.getEmployees(page,size);
-	}
+	public Page<EmployeeDTO> getEmployees(
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "5") int size,
+	        @RequestParam(name = "sortBy", defaultValue = "name") String sortBy,
+	        @RequestParam(name = "direction", defaultValue = "asc") String direction) {
 
+	    return employeeService.getEmployees(page, size, sortBy, direction);
+	}
 	@PutMapping("/employees/{id}")
 
-	public Employee UpdateEmployee(@PathVariable long id, @Valid @RequestBody Employee employee) {
+	public EmployeeDTO UpdateEmployee(@PathVariable long id, @Valid @RequestBody EmployeeDTO employeeDTO) {
 		
 		
-		return employeeService.updateEmployee(id, employee);
+		return employeeService.updateEmployee(id, employeeDTO);
+		
 
 	}
 
@@ -81,16 +90,28 @@ public class HelloController {
 
 		return employeeService.deleteEmployee(id, employee);
 	}
+	
+	
+//	@GetMapping("/employees")
+//	public List<Employee> getAllEmployee() {
+//	    return employeeService.getAllEmployees();
+//	}
 
 	@GetMapping("/employees")
 
-	public List<Employee> getAllEmployee() {
-		return employeeService.getAllEmployees();
+	public List<EmployeeDTO> getAllEmployee() {
+		return employeeService.getAllEmployee();
 	}
 
+//	@GetMapping("/employees/{id}")
+//	public Employee getEmployeeById(@PathVariable Long id) {
+//		return employeeService.getEmployeeById(id);
+//	}
+//    
 	@GetMapping("/employees/{id}")
-	public Employee getEmployeeById(@PathVariable Long id) {
+	public  EmployeeDTO getEmployeeById(@PathVariable Long id) {
 		return employeeService.getEmployeeById(id);
 	}
-
+	
+	
 }
